@@ -209,8 +209,8 @@ contract ACPSimple is
         Job storage job = jobs[id];
         require(job.budget > job.amountClaimed, "No budget to claim");
 
-        job.amountClaimed = job.budget;
         uint256 claimableAmount = job.budget - job.amountClaimed;
+        job.amountClaimed = job.budget;
         uint256 evaluatorFee = (claimableAmount * evaluatorFeeBP) / 10000;
         uint256 platformFee = (claimableAmount * platformFeeBP) / 10000;
 
@@ -224,6 +224,7 @@ contract ACPSimple is
             }
             uint256 paidToEvaluators = 0;
             if (job.evaluator != address(0)) {
+                paidToEvaluators = evaluatorFee;
                 paymentToken.safeTransferFrom(
                     address(this),
                     job.evaluator,
@@ -405,7 +406,6 @@ contract ACPSimple is
                 _updateJobPhase(memo.jobId, PHASE_COMPLETED);
             } else {
                 _updateJobPhase(memo.jobId, PHASE_REJECTED);
-                claimBudget(memo.jobId);
             }
         } else {
             if (isApproved) {

@@ -47,7 +47,7 @@ contract TBABonus is ITBABonus, Initializable, AccessControlUpgradeable {
     function updateBonusRate(uint16 bonusRate_) public onlyRole(ADMIN_ROLE) {
         uint16 oldBonusRate = bonusRate;
         bonusRate = bonusRate_;
-        emit BonusRateUpdated(bonusRate_, oldBonusRate);
+        emit BonusRateUpdated(oldBonusRate, bonusRate_);
     }
 
     function setAllowances(
